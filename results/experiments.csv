@@ -1,3 +1,8 @@
 time,run,model,pretrained,img_size,aug,epochs,lr,fold,best_val_acc,val_macro_f1,train_min,gpu
 2026-12-12 05:46,baseline_256_none_e30,baseline,False,256,none,30,0.001,-1,0.9565,0.9368,4.1,Tesla T4
 2026-12-12 06:16,baseline_256_none_e30,baseline,False,256,none,30,0.001,-1,0.9565,0.9368,4.2,Tesla T4
+2026-12-12 12:09,resnet18_256_none_e15,resnet18,True,256,none,15,0.0003,-1,0.9881,0.9888,1.5,Tesla T4
+2026-12-12 12:11,efficientnet_b0_256_none_e15,efficientnet_b0,True,256,none,15,0.0003,-1,0.9921,0.9909,2.3,Tesla T4
+2026-12-12 12:14,efficientnet_b0_256_flip_e15,efficientnet_b0,True,256,flip,15,0.0003,-1,0.996,0.9957,2.2,Tesla T4
+2026-12-12 12:17,efficientnet_b0_256_full_e15,efficientnet_b0,True,256,full,15,0.0003,-1,0.9921,0.9913,2.4,Tesla T4
+2026-12-12 12:24,efficientnet_b0_512_flip_e15,efficientnet_b0,True,512,flip,15,0.0003,-1,0.996,0.9957,6.7,Tesla T4
