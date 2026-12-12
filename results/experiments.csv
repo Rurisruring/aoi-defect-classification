@@ -1,0 +1,2 @@
+time,run,model,pretrained,img_size,aug,epochs,lr,fold,best_val_acc,val_macro_f1,train_min,gpu
+2026-12-12 05:46,baseline_256_none_e30,baseline,False,256,none,30,0.001,-1,0.9565,0.9368,4.1,Tesla T4
