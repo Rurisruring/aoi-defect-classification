@@ -29,7 +29,11 @@ python src/train.py --model efficientnet_b0 --img_size 256 --aug flip --epochs 1
 # Part 4: error analysis
 python src/error_gallery.py --runs efficientnet_b0_256_flip_e15 baseline_256_none_e30 --max 12
 python src/gradcam.py --run efficientnet_b0_256_flip_e15
-# Part 5 commands will be added here
+
+# Part 5: predict the test set (+ bonus TTA: h/v flips only)
+python src/predict.py --runs efficientnet_b0_256_flip_e15 --out submissions/sub_effb0.csv
+python src/predict.py --runs efficientnet_b0_256_flip_e15 --tta --eval_val --out submissions/sub_effb0_tta.csv
+# Bonus commands (K-fold, pseudo-labelling) will be added here
 ```
 
 ## Code layout
@@ -41,6 +45,7 @@ python src/gradcam.py --run efficientnet_b0_256_flip_e15
 | `src/models.py` | small CNN baseline, pretrained backbones (timm) |
 | `src/train.py` | training loop; logs every run to `results/experiments.csv` |
 | `src/evaluate.py` | metrics table, confusion matrix, learning curves |
+| `src/predict.py` | test-set prediction, ensembling, TTA → submission CSV |
 | `src/infer.py` | load a trained run, predict (with optional flip TTA) |
 | `src/error_gallery.py` | misclassified validation images |
 | `src/gradcam.py` | Grad-CAM heat maps (uses pytorch-grad-cam, MIT licence) |
