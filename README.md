@@ -33,7 +33,13 @@ python src/gradcam.py --run efficientnet_b0_256_flip_e15
 # Part 5: predict the test set (+ bonus TTA: h/v flips only)
 python src/predict.py --runs efficientnet_b0_256_flip_e15 --out submissions/sub_effb0.csv
 python src/predict.py --runs efficientnet_b0_256_flip_e15 --tta --eval_val --out submissions/sub_effb0_tta.csv
-# Bonus commands (K-fold, pseudo-labelling) will be added here
+
+# Bonus: 5-fold CV + ensemble + TTA
+python src/make_split.py --kfold 5
+for k in 0 1 2 3 4; do python src/train.py --model efficientnet_b0 --img_size 256 --aug flip --epochs 15 --fold $k --cache; done
+python src/kfold_oof.py --prefix efficientnet_b0_256_flip_e15 --k 5
+python src/predict.py --runs efficientnet_b0_256_flip_e15_fold{0,1,2,3,4} --tta --out submissions/sub_kfold5_tta.csv
+# Bonus pseudo-labelling commands will be added here
 ```
 
 ## Code layout
@@ -46,6 +52,7 @@ python src/predict.py --runs efficientnet_b0_256_flip_e15 --tta --eval_val --out
 | `src/train.py` | training loop; logs every run to `results/experiments.csv` |
 | `src/evaluate.py` | metrics table, confusion matrix, learning curves |
 | `src/predict.py` | test-set prediction, ensembling, TTA → submission CSV |
+| `src/kfold_oof.py` | out-of-fold evaluation for K-fold runs |
 | `src/infer.py` | load a trained run, predict (with optional flip TTA) |
 | `src/error_gallery.py` | misclassified validation images |
 | `src/gradcam.py` | Grad-CAM heat maps (uses pytorch-grad-cam, MIT licence) |
