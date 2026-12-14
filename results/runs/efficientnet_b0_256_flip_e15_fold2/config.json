@@ -1,0 +1,20 @@
+{
+  "model": "efficientnet_b0",
+  "no_pretrained": false,
+  "img_size": 256,
+  "aug": "flip",
+  "epochs": 15,
+  "bs": 32,
+  "lr": 0.0003,
+  "wd": 0.0001,
+  "fold": 2,
+  "extra_train": "",
+  "extra_img_dir": "",
+  "seed": 42,
+  "workers": 2,
+  "cache": true,
+  "name": "",
+  "max_batches": 0,
+  "run": "efficientnet_b0_256_flip_e15_fold2",
+  "gpu": "Tesla T4"
+}
