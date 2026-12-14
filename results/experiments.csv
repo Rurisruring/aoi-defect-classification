@@ -10,3 +10,4 @@ time,run,model,pretrained,img_size,aug,epochs,lr,fold,best_val_acc,val_macro_f1,
 2026-12-14 12:50,efficientnet_b0_256_flip_e15_fold1,efficientnet_b0,True,256,flip,15,0.0003,1,0.9901,0.9889,2.3,Tesla T4
 2026-12-14 12:53,efficientnet_b0_256_flip_e15_fold2,efficientnet_b0,True,256,flip,15,0.0003,2,1.0,1.0,2.3,Tesla T4
 2026-12-14 12:56,efficientnet_b0_256_flip_e15_fold3,efficientnet_b0,True,256,flip,15,0.0003,3,0.996,0.9963,2.2,Tesla T4
+2026-12-14 12:58,efficientnet_b0_256_flip_e15_fold4,efficientnet_b0,True,256,flip,15,0.0003,4,0.9941,0.9937,2.2,Tesla T4
