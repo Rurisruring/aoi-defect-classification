@@ -21,7 +21,15 @@ python src/make_split.py          # Part 1: splits/val_split.csv (seed 42, strat
 # Part 2: baseline CNN from scratch
 python src/train.py --model baseline --img_size 256 --aug none --epochs 30 --lr 1e-3 --cache
 python src/evaluate.py --run baseline_256_none_e30
-# Part 3–5 commands will be added here
+
+# Part 3: transfer learning + augmentation (see notebooks/03_transfer.ipynb for the full list)
+python src/train.py --model resnet18 --img_size 256 --aug none --epochs 15 --cache
+python src/train.py --model efficientnet_b0 --img_size 256 --aug flip --epochs 15 --cache
+
+# Part 4: error analysis
+python src/error_gallery.py --runs efficientnet_b0_256_flip_e15 baseline_256_none_e30 --max 12
+python src/gradcam.py --run efficientnet_b0_256_flip_e15
+# Part 5 commands will be added here
 ```
 
 ## Code layout
@@ -33,6 +41,9 @@ python src/evaluate.py --run baseline_256_none_e30
 | `src/models.py` | small CNN baseline, pretrained backbones (timm) |
 | `src/train.py` | training loop; logs every run to `results/experiments.csv` |
 | `src/evaluate.py` | metrics table, confusion matrix, learning curves |
+| `src/infer.py` | load a trained run, predict (with optional flip TTA) |
+| `src/error_gallery.py` | misclassified validation images |
+| `src/gradcam.py` | Grad-CAM heat maps (uses pytorch-grad-cam, MIT licence) |
 | `notebooks/` | Colab notebooks that call the scripts above |
 
 ## Environment
